@@ -1,0 +1,89 @@
+/* =========================================================
+   SalesPilot theme layer (loaded last, so it overrides older CSS)
+   1) PALETTE  - paste your Canva hex codes here to recolour the whole app
+   2) SOLID 3D - depth, volume and a "weight" to every object
+   3) UX LAWS  - Jakob (familiar), Postel (forgiving), Miller (chunked)
+   ========================================================= */
+
+/* 1) PALETTE (Canva-style: 1 main, 1 accent, 1 success, 1 warning, 1 danger) */
+:root{
+  --c-main:#5b4cf0;      /* main brand colour    */
+  --c-main-deep:#3f32c4; /* its darker "edge"    */
+  --c-accent:#ff6b5e;    /* call-to-action pop   */
+  --c-ok:#14b89a;
+  --c-warn:#ffb020;
+  --c-danger:#e5484d;
+  --c-danger-deep:#b3282d;
+  --c-ink:#1b2140;
+  --c-soft:#f3f1ff;      /* soft tint of main    */
+  --c-bg:#f7f6ff;
+  --purple:var(--c-main);--green:var(--c-ok);--ink:var(--c-ink);--bg:var(--c-bg);
+  --lift:0 2px 0 #e4e1fa, 0 14px 28px rgba(60,50,160,.10); /* card: solid edge + soft shadow */
+}
+body{background:radial-gradient(ellipse at 85% -10%,rgba(91,76,240,.12),transparent 40%),radial-gradient(ellipse at -5% 105%,rgba(255,107,94,.08),transparent 38%),var(--c-bg)}
+.brand.dark,a{color:var(--c-main)}
+a:hover{text-decoration:underline}
+
+/* 2) SOLID 3D ------------------------------------------------ */
+/* Buttons: a solid "thickness" under the face; pressing pushes them down */
+.btn{min-height:44px;font-weight:700;border:0;cursor:pointer;transform:translateY(0);transition:transform .12s,box-shadow .12s,filter .15s}
+.btn.primary,.primary{background:linear-gradient(180deg,#7466ff,var(--c-main));color:#fff;box-shadow:0 5px 0 var(--c-main-deep),0 12px 20px rgba(63,50,196,.28)}
+.btn.secondary,.secondary{background:#fff;color:var(--c-main);border:1.5px solid #dcd8fb;box-shadow:0 4px 0 #dcd8fb}
+.btn.danger{background:linear-gradient(180deg,#f06267,var(--c-danger));color:#fff;box-shadow:0 5px 0 var(--c-danger-deep),0 12px 20px rgba(229,72,77,.25)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.btn.primary:hover,.primary:hover{box-shadow:0 7px 0 var(--c-main-deep),0 16px 24px rgba(63,50,196,.3)}
+.btn:active{transform:translateY(4px);filter:none}
+.btn.primary:active,.primary:active{box-shadow:0 1px 0 var(--c-main-deep),0 4px 8px rgba(63,50,196,.25)}
+.btn.danger:active{box-shadow:0 1px 0 var(--c-danger-deep)}
+.btn.secondary:active{box-shadow:0 0 0 #dcd8fb}
+
+/* Cards: solid base edge gives them thickness, like a slab on a table */
+.stat,.panel,.product-card{border:1px solid #e6e3fa;border-bottom-width:3px;box-shadow:var(--lift);background:#fff}
+.product-card{transform-style:preserve-3d;will-change:transform}
+.product-card:hover,.stat:hover{transform:perspective(900px) translateY(-6px) rotateX(2deg);box-shadow:0 4px 0 #d9d5f7,0 24px 40px rgba(60,50,160,.16)}
+.product-card img{border-radius:14px;box-shadow:0 8px 0 rgba(91,76,240,.10),0 14px 22px rgba(30,25,90,.14)}
+.stat strong{text-shadow:0 2px 0 #e8e5ff}
+
+/* Brand cube: a real 3D object (3 solid faces) */
+.brand-mark.cube3d{background:none!important;box-shadow:none!important;perspective:200px;width:34px;height:34px;display:block;position:relative}
+.cube3d i{position:absolute;inset:0;width:26px;height:26px;margin:4px;transform-style:preserve-3d;border-radius:5px}
+.cube3d i:nth-child(1){background:#a99fff;transform:rotateX(-28deg) rotateY(45deg) translateZ(0)}
+.cube3d i:nth-child(2){background:#6c5df5;transform:rotateX(-28deg) rotateY(-45deg) translateZ(0);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:.0}
+.cube3d i:nth-child(3){background:#4a3bd6;transform:translate(4px,4px);z-index:-1;opacity:.55}
+.cube3d{animation:cubeFloat 4s ease-in-out infinite}
+@keyframes cubeFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(6deg)}}
+
+/* Status badges: chunky pills with a solid underline */
+.badge{border-radius:999px;padding:5px 12px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.st-Pending{background:#fff3d6;color:#9a6200}.st-Shipped{background:#e7efff;color:#2753c4}
+.st-Cancelled{background:#ffe9ea;color:var(--c-danger-deep)}
+.steps span{box-shadow:0 2px 0 #e4e1fa;border-radius:10px}.steps .done{box-shadow:0 2px 0 #0e8f77}
+
+/* 3) UX LAWS -------------------------------------------------- */
+/* Jakob's law: look like apps people already know (cart top-right, bottom tabs on phones, clear focus ring) */
+:focus-visible{outline:3px solid var(--c-accent);outline-offset:2px;border-radius:8px}
+.cartlink b{background:var(--c-accent)}
+input,select,textarea{min-height:44px}
+/* Postel's law: forgiving forms - friendly hints, big targets, no harsh errors */
+input:invalid:not(:placeholder-shown):not(:focus){border-color:var(--c-warn)}
+.flash{border-left:5px solid currentColor;font-weight:600}
+/* Miller's law: chunk the sidebar into groups of 3 */
+.nav-group{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#8e97b8;margin:16px 10px 4px;font-weight:700}
+.sidebar nav{display:flex;flex-direction:column}
+.sidebar nav a.active{box-shadow:inset 3px 0 #9488ff,0 4px 0 rgba(0,0,0,.18)}
+
+/* Order cancel UI */
+.cancel-form{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px dashed #e4e1fa}
+.cancel-note{margin:14px 0;padding:12px 14px;border-radius:12px;background:#fff1f1;color:var(--c-danger-deep);font-weight:600}
+.is-cancelled{opacity:.78}.is-cancelled h2{text-decoration:line-through;text-decoration-color:#e5484d88}
+
+/* Dark mode */
+[data-theme=dark]{--c-bg:#0f1226;--c-ink:#eef0ff;--lift:0 2px 0 #090b1a,0 14px 28px rgba(0,0,0,.4)}
+[data-theme=dark] body{background:#0f1226}
+[data-theme=dark] .btn.secondary{background:#1a1f3d;border-color:#323a73;box-shadow:0 4px 0 #323a73;color:#cfd3ff}
+[data-theme=dark] .stat,[data-theme=dark] .panel,[data-theme=dark] .product-card{border-color:#2a3060;background:#181d38}
+[data-theme=dark] .st-Pending{background:#3a2d0c;color:#ffd277}[data-theme=dark] .st-Cancelled{background:#3d1a1d;color:#ff9fa3}
+[data-theme=dark] .cancel-note{background:#3d1a1d;color:#ff9fa3}
+
+@media(max-width:700px){.btn{width:auto}.cancel-form .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.cube3d{animation:none}.product-card:hover,.stat:hover,.btn:hover{transform:none}}

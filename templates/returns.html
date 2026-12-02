@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% set title="Returns" %}{% block content %}
+<div class="page-head"><div><h1>Refunds &amp; replacements</h1><p class="muted">Review what customers ask for. New requests are shown first.</p></div></div>
+<section class="panel solid">
+{% for r in rows %}
+  <div class="ret-row">
+    <div><b>{{ r.kind }}</b> · {{ r.product_name }} × {{ r.quantity }} · ₹{{ "%.2f"|format(r.price*r.quantity) }}<br>
+      <small class="muted">Order #{{ r.sale_id }} · {{ r.customer }} · {{ r.created_at }}{% if r.reason %} · "{{ r.reason }}"{% endif %}</small>
+      {% if r.note %}<br><small>Your reply: {{ r.note }}</small>{% endif %}</div>
+    {% if r.status=='Requested' %}
+    <form method="post" class="ret-actions"><input name="note" placeholder="Short reply (optional)" maxlength="200">
+      <button class="btn primary" formaction="/returns/{{ r.id }}/approve">{{ 'Approve refund' if r.kind=='Refund' else 'Approve replacement' }}</button>
+      <button class="btn danger-ghost" formaction="/returns/{{ r.id }}/reject">Reject</button></form>
+    {% else %}<span class="badge st-{{ 'Completed' if r.status in ['Refunded','Replaced'] else 'Cancelled' }}">{{ r.status }}</span>{% endif %}
+  </div>
+{% else %}<p class="muted">No requests yet. When a customer asks for a refund or replacement it will appear here.</p>{% endfor %}
+</section>
+{% endblock %}

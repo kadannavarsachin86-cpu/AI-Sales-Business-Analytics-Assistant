@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% set title=("Owner " if role=='owner' else "Customer ")+("sign in" if mode=='login' else "register") %}{% block content %}
+{% set base='/owner' if role=='owner' else '' %}
+<div class="auth {{ role }}"><section class="auth-art"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+<a class="brand" href="/">✦ SalesPilot</a>
+{% if role=='owner' %}<div class="art-mid"><div class="kpi k1">₹ Revenue <b>↗ +24%</b></div><div class="kpi k2">📦 Orders <b>128</b></div><div class="bars"><i style="--h:45%"></i><i style="--h:70%;animation-delay:.3s"></i><i style="--h:55%;animation-delay:.6s"></i><i style="--h:90%;animation-delay:.9s"></i><i style="--h:65%;animation-delay:1.2s"></i><i style="--h:100%;animation-delay:1.5s"></i></div></div>
+<div><h2>Run your shop<br>like a <em>pro.</em></h2><p>Products, orders, analytics and an AI assistant — one smart workspace.</p></div>
+{% else %}<div class="art-mid"><span class="fl f1">🎧</span><span class="fl f2">👟</span><span class="fl f3">⌚</span><span class="fl f4">☕</span><span class="fl f5">🎒</span><span class="fl f6">💡</span></div>
+<div><h2>Find things<br>you'll <em>love.</em></h2><p>Fresh products, easy checkout and live order tracking.</p></div>{% endif %}</section>
+<section class="auth-panel"><div class="auth-box"><div class="rolesw"><a href="/login" class="{{ 'on' if role=='customer' }}">🛍 Customer</a><a href="/owner/login" class="{{ 'on' if role=='owner' }}">📊 Owner</a></div>
+<h1>{% if mode=='login' %}Welcome back{% elif role=='owner' %}Create your shop account{% else %}Join SalesPilot{% endif %}</h1>
+<p class="muted">{% if role=='owner' %}Manage products, orders and insights.{% else %}Shop, track and reorder in one tap.{% endif %}</p>
+<div class="modesw"><a href="{{ base }}/login" class="{{ 'on' if mode=='login' }}">Sign in</a><a href="{{ base }}/register" class="{{ 'on' if mode=='register' }}">{{ '🏪 Create shop account' if role=='owner' else 'Create account' }}</a></div>
+<form method="post">
+{% if mode=='register' %}<label>Full name</label><input name="name" required autocomplete="name">{% if role=='owner' %}<label>Shop name</label><input name="shop" required placeholder="My Awesome Store">{% endif %}{% endif %}
+<label>{{ 'Email or owner username' if (role=='owner' and mode=='login') else 'Email' }}</label><input name="email" {{ 'type=email' if mode=='register' else '' }} required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="{{ 'admin or you@shop.com' if (role=='owner' and mode=='login') else 'you@email.com' }}">
+<label>Password</label><div class="pw"><input id="pw" name="password" type="password" required autocomplete="{{ 'current-password' if mode=='login' else 'new-password' }}" {{ 'minlength=6' if mode=='register' else '' }}><button type="button" aria-label="Show or hide password" onclick="var p=document.getElementById('pw');p.type=p.type==='password'?'text':'password'">👁</button></div>
+{% if role=='owner' and mode=='register' %}<label>Owner access code</label><input name="code" required placeholder="Given by the shop admin"><small class="muted">Ask the shop admin for this code.</small>{% endif %}
+<button class="btn primary full">{{ 'Sign in →' if mode=='login' else ('Create shop account →' if role=='owner' else 'Create account →') }}</button></form>
+{% if role=='owner' and mode=='login' %}<div class="newshop"><span>New owner?</span> <a class="btn" href="/owner/register">🏪 Create your shop account</a></div>{% if demo_creds %}<div class="demo-note">Demo owner: admin / admin123</div>{% endif %}{% endif %}
+{% if role=='owner' and mode=='register' %}<div class="demo-note">Already have a shop account? <a href="/owner/login">Sign in</a></div>{% endif %}
+{% if role=='customer' %}<div class="demo-note">Own a shop? <a href="/owner/register">Create a shop account</a></div>{% endif %}
+<div class="demo-note"><a href="/">← Back to shop</a></div></div></section></div>{% endblock %}

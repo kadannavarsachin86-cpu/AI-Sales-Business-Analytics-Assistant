@@ -1,0 +1,18 @@
+[theme]
+primaryColor = "#7c3aed"
+backgroundColor = "#fbfaff"
+secondaryBackgroundColor = "#f5f3ff"
+textColor = "#1e1b4b"
+
+[server]
+# NOTE: `headless = true` was removed on purpose - it stops Streamlit from opening your browser.
+# (Streamlit still switches to headless automatically on servers that have no display.)
+# `enableCORS = false` was removed too: it conflicts with enableXsrfProtection and printed a warning at start-up.
+enableXsrfProtection = true
+maxUploadSize = 12
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

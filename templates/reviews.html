@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% set title="Reviews" %}{% block content %}
+<div class="page-head"><div><h1>Customer reviews</h1><p class="muted">See ratings and photos from your customers, and reply to them.</p></div></div>
+<div class="stats"><div class="stat"><span>Average rating</span><strong>{{ "%.1f"|format(avg) }} <span class="stars" style="display:inline">★</span></strong><small>{{ total }} review{{ "s" if total!=1 }}</small></div>
+<div class="stat"><span>With photos</span><strong>{{ photos }}</strong><small>customer pictures</small></div>
+<div class="stat"><span>Waiting for reply</span><strong>{{ waiting }}</strong><small>no reply yet</small></div>
+<div class="stat"><span>5-star reviews</span><strong>{{ counts[5] }}</strong><small>{{ counts[1]+counts[2] }} low (1-2 ★)</small></div></div>
+<section class="panel"><div class="bars-col wide">{% for i in [5,4,3,2,1] %}<a class="bar-row" href="/reviews?star={{ i }}"><span>{{ i }}★</span><div class="bar"><i style="width:{{ (counts[i]*100//total) if total else 0 }}%"></i></div><small>{{ counts[i] }}</small></a>{% endfor %}</div></section>
+<div class="filters" style="margin-top:16px"><a class="chip {{ 'on' if not (star or only_photo or waiting_only or q) }}" href="/reviews">All</a>{% for i in [5,4,3,2,1] %}<a class="chip {{ 'on' if star==i }}" href="/reviews?star={{ i }}">{{ i }} ★</a>{% endfor %}<a class="chip {{ 'on' if only_photo }}" href="/reviews?photo=1">📷 With photo</a><a class="chip {{ 'on' if waiting_only }}" href="/reviews?unanswered=1">💬 Needs reply</a>
+<form method="get" class="sortf"><input name="q" value="{{ q }}" placeholder="Search product or customer…"></form></div>
+{% for r in rows %}<article class="panel rv-card"><div class="rv-prod"><a href="/product/{{ r.product_id }}">{{ r.pname or "Deleted product" }}</a>{% if r.pcat %}<span class="badge">{{ r.pcat }}</span>{% endif %}</div>
+<div class="rev-top"><span class="avatar">{{ r.name[0]|upper }}</span><b>{{ r.name }}</b>{% if r.verified %}<span class="badge st-Delivered">✓ Verified buyer</span>{% endif %}<span class="stars">{{ r.rating|stars }}</span><small class="muted">{{ r.created_at[:16] }}</small>
+<form method="post" action="/review/{{ r.id }}/delete" onsubmit="return confirm('Delete this review?')"><input type="hidden" name="next" value="{{ request.full_path }}"><button class="remove" title="Delete">🗑</button></form></div>
+{% if r.text %}<p>{{ r.text }}</p>{% endif %}{% if r.photo %}<a href="{{ url_for('static',filename=r.photo) }}" target="_blank"><img class="rev-photo" src="{{ url_for('static',filename=r.photo) }}" alt="Customer photo" loading="lazy"></a>{% endif %}
+<form method="post" action="/review/{{ r.id }}/reply" class="reply-form"><input type="hidden" name="next" value="{{ request.full_path }}"><textarea name="reply" rows="2" maxlength="500" placeholder="Write a reply to {{ r.name.split()[0] }}…">{{ r.reply or "" }}</textarea><button class="btn primary">{{ "Update reply" if r.reply else "Reply" }}</button></form></article>
+{% else %}<div class="panel">No reviews to show yet. When customers rate products, they appear here.</div>{% endfor %}{% endblock %}

@@ -1,0 +1,61 @@
+/* ===== SalesPilot v10: bug fixes + phone polish + animated sign-in page (loaded last) ===== */
+
+/* 1) FIX: hover lift / 3D tilt never worked. The reveal animation used fill-mode "both", which keeps its last
+      keyframe (transform:none) on top of every hover style forever. Also removed the blur filter - it makes phones stutter. */
+@keyframes revealUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.reveal{animation-fill-mode:backwards}
+
+/* 2) phones: no sideways wobble, no 300 ms tap delay, no grey tap flash */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+a,button,select,summary,label{touch-action:manipulation}
+img{max-width:100%}
+
+@media(max-width:700px){
+  /* iPhone zooms the whole page when a field is smaller than 16px - that was the "page jumps when I type" glitch */
+  input,select,textarea{font-size:16px!important}
+  .btn,select,input[type=text],input[type=email],input[type=password],input[type=number],input[type=search],input[type=tel],input[type=url]{min-height:44px}
+  /* owner bottom bar: keep clear of the iPhone home bar */
+  .sidebar{height:calc(64px + env(safe-area-inset-bottom))!important;padding-bottom:calc(6px + env(safe-area-inset-bottom))!important}
+  .main{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+  /* customer top bar: long list of links used to overflow the screen */
+  .topnav{padding:10px 14px}
+  .tn-links{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
+  .tn-links .owner-link{display:none}
+  /* design.css made EVERY button 100% wide on phones - that broke the nav, the Add button and table actions */
+  .tn-links .btn,.inline-form .btn,.product-foot .btn,td .btn{width:auto}
+  table{font-size:13px}
+}
+.live-banner{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;gap:12px;align-items:center;
+  background:#171b2d;color:#fff;padding:9px 10px 9px 16px;border-radius:999px;box-shadow:0 12px 30px #0006;font-weight:600;white-space:nowrap;max-width:94vw;
+  animation:bannerIn .45s cubic-bezier(.2,.8,.2,1) backwards}
+.live-banner button{border:0;border-radius:999px;padding:9px 16px;background:linear-gradient(135deg,#8b7cff,#ff6fa5);color:#fff;font-weight:700;cursor:pointer;min-height:0}
+@keyframes bannerIn{from{opacity:0;transform:translate(-50%,24px)}}
+
+/* 3) sign-in / register page: canvas animation + smoother entrance */
+.fx-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+.auth-art{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.auth-art .art-mid{z-index:2}
+.auth-box>*{animation:authRise .7s cubic-bezier(.2,.8,.2,1) backwards}
+.auth-box>:nth-child(1){animation-delay:.05s}.auth-box>:nth-child(2){animation-delay:.12s}.auth-box>:nth-child(3){animation-delay:.19s}
+.auth-box>:nth-child(4){animation-delay:.26s}.auth-box>:nth-child(5){animation-delay:.33s}.auth-box>:nth-child(n+6){animation-delay:.4s}
+@keyframes authRise{from{opacity:0;transform:translateY(18px)}}
+.auth-box input{transition:box-shadow .25s,border-color .25s}
+.auth-box input:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 20%,transparent)}
+.auth-box .btn.primary{position:relative;overflow:hidden;isolation:isolate}
+.auth-box .btn.primary::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#ffffff55 50%,transparent 70%);
+  transform:translateX(-120%);animation:shine 3.8s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.pw button{min-height:0!important;width:38px;height:38px;top:3px;right:3px}
+
+@media(max-width:850px){
+  /* the banner above the form was a big empty gradient (and got stretched taller by the grid) - now a compact animated header */
+  .auth{min-height:100vh;min-height:100dvh;grid-template-rows:auto 1fr}
+  .auth-art{min-height:190px;padding:20px 22px 18px;gap:10px;justify-content:space-between}
+  .auth-art .brand{font-size:22px}
+  .auth-art>div:last-child{display:block}
+  .auth-art h2{font-size:27px;letter-spacing:-1px;margin:0}
+  .auth-art p{display:none}
+  .auth-panel{align-items:start;padding:22px 16px 36px}
+}
+@media(prefers-reduced-motion:reduce){.auth-box>*,.auth-box .btn.primary::after,.live-banner{animation:none!important}}

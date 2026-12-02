@@ -1,0 +1,59 @@
+{% extends "base.html" %}{% set title="My orders" %}{% block content %}
+{% set FLOW=['Pending','Confirmed','Shipped','Delivered'] %}
+<div class="page-head"><div><h1>My orders</h1><p class="muted">Track, cancel, refund or replace - all in one place.</p></div><a class="btn primary" href="/">Continue shopping</a></div>
+
+{% for o in orders %}
+{% set st = 'Delivered' if o.status=='Completed' else o.status %}
+<section class="panel order-card solid">
+  <div class="panel-head"><h2>Order #{{ o.id }} · ₹{{ "%.2f"|format(o.total) }}</h2><span class="badge st-{{ o.status }}">{{ o.status }}</span></div>
+  <small class="muted">{{ o.created_at }} · {{ o.payment }}{% if o.address %} · {{ o.address }}{% endif %}</small>
+
+  {% if o.status=='Cancelled' %}
+    <div class="notice danger">This order was cancelled{% if o.cancel_reason %}: {{ o.cancel_reason }}{% endif %}. Items went back to the shop.</div>
+  {% else %}
+    <div class="steps">{% for s in FLOW %}<span class="{{ 'done' if FLOW.index(st)>=loop.index0 }}">{{ s }}</span>{% endfor %}</div>
+  {% endif %}
+
+  {% for i in items[o.id] %}
+  <div class="item-block">
+    <div class="list-row"><span>{{ i.product_name }} × {{ i.quantity }}{% if i.product_id %} · <a href="/product/{{ i.product_id }}#reviews">⭐ Give feedback</a>{% endif %}</span><b>₹{{ "%.2f"|format(i.price*i.quantity) }}</b></div>
+
+    {% for r in rets.get(i.id, []) %}
+      <div class="notice {{ 'ok' if r.status in ['Refunded','Replaced'] else 'danger' if r.status=='Rejected' else 'wait' }}">
+        <b>{{ r.kind }} · {{ r.status }}</b>{% if r.reason %} - "{{ r.reason }}"{% endif %}{% if r.note %}<br><small>Shop reply: {{ r.note }}</small>{% endif %}
+      </div>
+    {% endfor %}
+
+    {% if o.status in ['Delivered','Completed'] and not rets.get(i.id) %}
+    <details class="return-box">
+      <summary class="btn ghost small-btn">↩ Refund or replace</summary>
+      <form method="post" action="/order/{{ o.id }}/return" class="return-form">
+        <input type="hidden" name="item_id" value="{{ i.id }}">
+        <p class="muted small">What would you like for <b>{{ i.product_name }}</b>?</p>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="kind" value="Refund" required><span><b>💸 Refund</b><small>Get your money back</small></span></label>
+          <label class="choice"><input type="radio" name="kind" value="Replace"><span><b>🔄 Replace</b><small>Get a new one</small></span></label>
+        </div>
+        <label>Reason (optional)<input name="reason" maxlength="300" placeholder="Damaged, wrong size, not working…"></label>
+        <button class="btn primary" type="submit">Send request</button>
+      </form>
+    </details>
+    {% endif %}
+  </div>
+  {% endfor %}
+
+  {% if o.status in ['Pending','Confirmed'] %}
+  <details class="cancel-box">
+    <summary class="btn danger-ghost">✕ Cancel order</summary>
+    <form method="post" action="/order/{{ o.id }}/cancel" class="return-form">
+      <p class="muted small">Cancelling is free until the order is shipped. Items return to the shop.</p>
+      <label>Reason (optional)
+        <select name="reason"><option value="">Choose a reason</option><option>Ordered by mistake</option><option>Found a better price</option><option>Want to change the items</option><option>Delivery is too slow</option><option>Other</option></select>
+      </label>
+      <div class="row-btns"><button class="btn danger" type="submit">Yes, cancel order</button></div>
+    </form>
+  </details>
+  {% endif %}
+</section>
+{% else %}<div class="panel">No orders yet. <a href="/">Browse the shop →</a></div>{% endfor %}
+{% endblock %}

@@ -1,0 +1,71 @@
+/* SalesPilot premium motion CSS (v12) - easing tokens + the principles applied to native Streamlit widgets */
+:root{--snap:cubic-bezier(.2,.9,.25,1);--back:cubic-bezier(.34,1.56,.64,1);--inout:cubic-bezier(.65,0,.35,1);--vio:#7c3aed;--pink:#ec4899}
+.stApp{background:radial-gradient(1100px 560px at 6% -8%,rgba(124,58,237,.11),transparent 60%),radial-gradient(900px 520px at 100% 2%,rgba(236,72,153,.10),transparent 55%),#fbfaff}
+/* slow drifting colour blobs behind the page (secondary action, GPU-cheap) */
+.stApp::before,.stApp::after{content:"";position:fixed;z-index:0;width:46vmax;height:46vmax;border-radius:50%;filter:blur(70px);opacity:.22;pointer-events:none;will-change:transform}
+.stApp::before{left:-14vmax;bottom:-18vmax;background:#a78bfa;animation:spDrift 22s var(--inout) infinite alternate}
+.stApp::after{right:-16vmax;top:30vh;background:#f9a8d4;animation:spDrift 28s var(--inout) infinite alternate-reverse}
+@keyframes spDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(6vmax,-5vmax) scale(1.18)}}
+.block-container{position:relative;z-index:1}
+
+/* mount animation (class is attached once by global.js, so it never replays on every rerun) */
+[data-sp-in]{animation:spIn .55s var(--snap) backwards;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes spIn{0%{opacity:0;transform:translateY(22px) scale(.985)}60%{opacity:1;transform:translateY(-4px) scale(1.004)}100%{opacity:1;transform:none}}
+
+/* cards: lift with overshoot on hover; when one is hovered the others step back = STAGING */
+[data-sp-card]{background:rgba(255,255,255,.88);border:1px solid rgba(124,58,237,.14) !important;border-radius:20px !important;box-shadow:0 8px 24px rgba(76,29,149,.08);
+  transition:transform .38s var(--back),box-shadow .3s var(--snap),opacity .3s,filter .3s;animation:spCard .62s var(--back) backwards;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes spCard{0%{opacity:0;transform:translateY(36px) scale(.92,1.06)}55%{opacity:1;transform:translateY(-8px) scale(1.02,.99)}78%{transform:translateY(2px) scale(.995,1.005)}100%{transform:none}}
+[data-sp-card]:hover{transform:translateY(-7px) scale(1.012);box-shadow:0 22px 44px rgba(124,58,237,.22)}
+.block-container:has([data-sp-card]:hover) [data-sp-card]:not(:hover){opacity:.72;filter:saturate(.8);transform:scale(.985)}
+[data-testid="stImage"] img{transition:transform .55s var(--back)}
+[data-sp-card]:hover [data-testid="stImage"] img{transform:scale(1.07) rotate(-1.2deg)}
+.emo{transition:transform .5s var(--back)}
+[data-sp-card]:hover .emo{transform:scale(1.12) rotate(-4deg)}
+[data-sp-card] .price{display:inline-block;transition:transform .35s var(--back)}
+[data-sp-card]:hover .price{transform:scale(1.12) translateX(3px)}
+
+/* buttons: shine sweep on hover, glow; press/release squash & stretch is done by global.js */
+.stButton>button,.stDownloadButton>button,[data-testid="stFormSubmitButton"]>button{will-change:transform;transition:box-shadow .25s var(--snap),filter .2s,background-position .6s var(--snap)}
+.stButton>button:hover,[data-testid="stFormSubmitButton"]>button:hover{box-shadow:0 12px 26px rgba(124,58,237,.30);filter:brightness(1.04)}
+button[kind="primary"],button[kind="primaryFormSubmit"],[data-testid="stBaseButton-primary"],[data-testid="stBaseButton-primaryFormSubmit"]{background-size:190% 100% !important;background-position:0 0 !important}
+button[kind="primary"]:hover,button[kind="primaryFormSubmit"]:hover,[data-testid="stBaseButton-primary"]:hover,[data-testid="stBaseButton-primaryFormSubmit"]:hover{background-position:100% 0 !important}
+
+/* menu pills: pop with anticipation + overshoot when selected */
+div[data-testid="stRadio"] label{transition:transform .28s var(--back),background .25s,box-shadow .25s}
+div[data-testid="stRadio"] label:hover{transform:translateY(-2px) scale(1.05)}
+div[data-testid="stRadio"] label:has(input:checked){animation:spPill .52s var(--back);box-shadow:0 8px 20px rgba(124,58,237,.35)}
+@keyframes spPill{0%{transform:scale(1)}20%{transform:scale(.9,.84)}52%{transform:scale(1.12,1.16)}78%{transform:scale(.98,.99)}100%{transform:scale(1)}}
+
+/* inputs: focus ring grows with a little overshoot */
+[data-baseweb="input"],[data-baseweb="textarea"],[data-baseweb="select"]>div{transition:box-shadow .28s var(--back),transform .28s var(--back)}
+[data-baseweb="input"]:focus-within,[data-baseweb="textarea"]:focus-within{box-shadow:0 0 0 4px rgba(124,58,237,.20);transform:scale(1.008)}
+
+/* alerts, expanders, tabs, tables */
+[data-testid="stAlert"]{animation:spPop .5s var(--back) backwards;border-radius:14px}
+@keyframes spPop{0%{opacity:0;transform:scale(.92,1.1) translateY(10px)}60%{opacity:1;transform:scale(1.035,.97)}100%{opacity:1;transform:none}}
+[data-testid="stExpander"]{border-radius:16px;transition:box-shadow .3s var(--snap),transform .3s var(--back)}
+[data-testid="stExpander"]:hover{box-shadow:0 10px 26px rgba(124,58,237,.14);transform:translateY(-2px)}
+[data-testid="stExpander"] details[open]>div:not(summary){animation:spOpen .42s var(--snap)}
+@keyframes spOpen{from{opacity:0;transform:translateY(-10px) scaleY(.96)}to{opacity:1;transform:none}}
+button[data-baseweb="tab"]{transition:transform .28s var(--back),color .2s}
+button[data-baseweb="tab"]:hover{transform:translateY(-2px)}
+[data-baseweb="tab-highlight"]{transition:all .4s var(--back) !important;border-radius:3px}
+[data-testid="stDataFrame"]{border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(76,29,149,.08)}
+[data-testid="stProgress"] [role="progressbar"]>div>div{transition:width .9s var(--inout) !important;background:linear-gradient(90deg,#7c3aed,#ec4899) !important}
+[data-testid="stMetric"]{transition:transform .35s var(--back)}
+[data-testid="stMetric"]:hover{transform:translateY(-4px) scale(1.03)}
+
+/* the hidden 0-height iframe that carries the effects script must not leave a gap */
+[data-testid="stElementContainer"]:has(iframe[height="0"]),.element-container:has(iframe[height="0"]){position:absolute !important;height:0 !important;margin:0 !important;overflow:hidden !important;width:0 !important}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+
+/* ---- menu pills: always reachable. Narrow screens scroll (touch / wheel / drag), wide screens wrap ---- */
+div[data-testid="stRadio"],div[data-testid="stRadio"]>div,[data-testid="stElementContainer"]:has(div[data-testid="stRadio"]),.element-container:has(div[data-testid="stRadio"]){min-width:0 !important;max-width:100% !important}
+div[data-testid="stRadio"] div[role="radiogroup"]{flex-wrap:nowrap !important;overflow-x:auto !important;overflow-y:hidden !important;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;
+  overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin !important;scrollbar-color:rgba(124,58,237,.35) transparent;padding:6px 4px 10px !important;max-width:100%}
+div[data-testid="stRadio"] div[role="radiogroup"]::-webkit-scrollbar{display:block !important;height:5px}
+div[data-testid="stRadio"] div[role="radiogroup"]::-webkit-scrollbar-thumb{background:rgba(124,58,237,.35);border-radius:9px}
+div[data-testid="stRadio"] label{flex:0 0 auto !important;scroll-snap-align:center}
+@media (min-width:1000px){div[data-testid="stRadio"] div[role="radiogroup"]{flex-wrap:wrap !important;overflow-x:visible !important;row-gap:8px}}

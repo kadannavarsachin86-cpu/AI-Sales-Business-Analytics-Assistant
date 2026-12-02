@@ -1,0 +1,67 @@
+/* =====================================================================
+   SalesPilot COLOURS v9 - bright, happy, eye-catching.
+   4 colour themes. Click the coloured dots at the top to switch.
+   Everything uses 3 variables: --a1 (main), --a2 (partner), --a3 (spark)
+   ===================================================================== */
+:root,[data-palette=candy]{--a1:#7c3aed;--a2:#ec4899;--a3:#fbbf24;--a1d:#5b21b6;--soft:#f5edff;--bgc:#fbf7ff;--side1:#2e1065;--side2:#5b21b6}
+[data-palette=sunset]{--a1:#f97316;--a2:#e11d48;--a3:#fde047;--a1d:#c2410c;--soft:#fff1e6;--bgc:#fffaf5;--side1:#4a0d1a;--side2:#9f1239}
+[data-palette=ocean]{--a1:#0ea5e9;--a2:#6366f1;--a3:#2dd4bf;--a1d:#0369a1;--soft:#e6f6ff;--bgc:#f5fbff;--side1:#082f49;--side2:#1e40af}
+[data-palette=forest]{--a1:#10b981;--a2:#06b6d4;--a3:#facc15;--a1d:#047857;--soft:#e3fbf1;--bgc:#f4fdf9;--side1:#022c22;--side2:#0f766e}
+:root{--purple:var(--a1);--purple-d:var(--a1d);--gold:var(--a1);--gold-d:var(--a1d);--gold-l:var(--soft);--teal:var(--a2);--bg:var(--bgc);--line:#ece6f7;--edge:#e4dcf2}
+[data-theme=dark]{--bg:#0d0a1f;--line:#2b2552;--edge:#07051a;--card:#17122f}
+[data-theme=dark] body{background:var(--bg)}
+body{background:var(--bg)}
+
+/* soft colourful glow behind everything */
+body:before{background:radial-gradient(circle,var(--a2),transparent 65%);opacity:.30}
+body:after{background:radial-gradient(circle,var(--a1),transparent 65%);opacity:.28}
+
+/* titles */
+.page-head h1,.login-card h1,.hero h1{background-image:linear-gradient(100deg,var(--ink) 25%,var(--a1) 45%,var(--a2) 60%,var(--ink) 80%)}
+[data-theme=dark] .page-head h1{background-image:linear-gradient(100deg,#fff 25%,var(--a3) 50%,#fff 80%)}
+
+/* sidebar */
+.sidebar{background:linear-gradient(170deg,var(--side1),var(--side2) 130%)}
+.brand-mark{background:linear-gradient(135deg,var(--a3),var(--a2));color:#fff;box-shadow:0 4px 0 var(--a1d),0 10px 22px color-mix(in srgb,var(--a2) 55%,transparent)}
+.nav-group{color:var(--a3)}
+.sidebar nav a.active{background:linear-gradient(100deg,color-mix(in srgb,var(--a2) 40%,transparent),color-mix(in srgb,var(--a1) 25%,transparent));border-color:#ffffff35;box-shadow:inset 3px 0 var(--a3),0 0 26px color-mix(in srgb,var(--a2) 35%,transparent);animation:none}
+
+/* hero banner */
+.welcome-banner,.hero{background:linear-gradient(120deg,var(--a1),var(--a2),var(--a3) 140%,var(--a1))!important;background-size:300% 300%!important;border:0;box-shadow:0 6px 0 var(--a1d),0 26px 50px color-mix(in srgb,var(--a1) 35%,transparent)}
+
+/* buttons */
+.btn.primary,.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--a1) 80%,#fff),var(--a1));color:#fff;box-shadow:0 4px 0 var(--a1d),0 12px 24px color-mix(in srgb,var(--a1) 40%,transparent)}
+.btn.secondary{background:linear-gradient(180deg,color-mix(in srgb,var(--a2) 80%,#fff),var(--a2));color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--a2) 60%,#000),0 12px 22px color-mix(in srgb,var(--a2) 35%,transparent)}
+.btn.ghost{color:var(--a1);border-color:color-mix(in srgb,var(--a1) 30%,var(--line))}
+input:focus,textarea:focus,select:focus{border-color:var(--a1);outline-color:color-mix(in srgb,var(--a1) 22%,transparent)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline-color:var(--a3)}
+
+/* each stat card gets its own bright colour */
+.stat{background-image:none!important;border:1px solid var(--line)!important}
+.stat:nth-child(4n+1){border-top:6px solid var(--a1)!important}
+.stat:nth-child(4n+2){border-top:6px solid var(--a2)!important}
+.stat:nth-child(4n+3){border-top:6px solid var(--a3)!important}
+.stat:nth-child(4n){border-top:6px solid #14b8a6!important}
+.stat strong{background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat:before,.panel:before,.product-card:before{background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--a2) 16%,transparent),transparent 60%)}
+.product-icon,.product-card .product-icon{background:linear-gradient(135deg,var(--soft),#fff);color:var(--a1)}
+[data-theme=dark] .product-card .product-icon{background:color-mix(in srgb,var(--a1) 25%,#17122f);color:#fff}
+.user-pill .avatar,.avatar{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
+.cartlink b{background:var(--a2);color:#fff}
+.brand.dark,.app-footer span:first-child{color:var(--a1)}
+.feat-list li,.feat li{border-left-color:var(--a2)}
+
+/* order steps + choices */
+.steps .done{background:linear-gradient(180deg,color-mix(in srgb,var(--a3) 35%,#fff),color-mix(in srgb,var(--a3) 60%,#fff));color:#5b3d00;box-shadow:0 3px 0 color-mix(in srgb,var(--a3) 70%,#8a6a00)}
+.choice input:checked+span{border-color:var(--a1);background:var(--soft);box-shadow:0 3px 0 var(--a1d)}
+[data-theme=dark] .choice input:checked+span{background:color-mix(in srgb,var(--a1) 30%,#17122f)}
+.login-card{border-color:color-mix(in srgb,var(--a1) 25%,transparent)}
+
+/* ---------- colour dots (theme switcher) ---------- */
+.palette{display:inline-flex;gap:7px;align-items:center;padding:6px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 3px 0 var(--edge)}
+.palette button{width:20px;height:20px;border-radius:50%;border:2px solid #fff;cursor:pointer;padding:0;box-shadow:0 0 0 1px var(--line);transition:transform .25s cubic-bezier(.34,1.62,.5,1)}
+.palette button:hover{transform:scale(1.3) rotate(15deg)}
+.palette button[aria-pressed=true]{transform:scale(1.25);box-shadow:0 0 0 2px var(--ink)}
+.palette [data-p=candy]{background:linear-gradient(135deg,#7c3aed,#ec4899)}.palette [data-p=sunset]{background:linear-gradient(135deg,#f97316,#e11d48)}
+.palette [data-p=ocean]{background:linear-gradient(135deg,#0ea5e9,#6366f1)}.palette [data-p=forest]{background:linear-gradient(135deg,#10b981,#06b6d4)}
+@media(max-width:600px){.palette{padding:4px 6px;gap:4px}.palette button{width:16px;height:16px}}
